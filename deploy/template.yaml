@@ -1,0 +1,55 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Footnote, a demo of a research team of AI agents. One Lambda function with its own public address.
+
+Parameters:
+  DatabaseUrl: {Type: String, NoEcho: true, MinLength: 20, Description: "The address from Neon. It starts with postgresql"}
+  GeminiKey: {Type: String, NoEcho: true, Default: "", Description: "GEMINI_API_KEY from your .env file"}
+  TavilyKey: {Type: String, NoEcho: true, Default: "", Description: "TAVILY_API_KEY from your .env file"}
+  CodeBucket: {Type: String, MinLength: 3, Description: "The S3 bucket with the zip file"}
+  CodeKey: {Type: String, Default: footnote-1.zip, Description: "The name of the zip file in the bucket"}
+
+Resources:
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: "sts:AssumeRole"}]
+      ManagedPolicyArns: [!Sub "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"]
+
+  App:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.13
+      Architectures: [x86_64]
+      Handler: handler.handler
+      Code: {S3Bucket: !Ref CodeBucket, S3Key: !Ref CodeKey}
+      Role: !GetAtt Role.Arn
+      MemorySize: 512 # new AWS accounts allow no more
+      Timeout: 90 # one step of the team stops by itself after about a minute
+      Environment:
+        Variables:
+          DATABASE_URL: !Ref DatabaseUrl
+          GEMINI_API_KEY: !Ref GeminiKey
+          TAVILY_API_KEY: !Ref TavilyKey
+          LANGSMITH_TRACING: "false" # what visitors type stays in our own database
+          CHECK_ADDRESS: "yes"
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties: {LogGroupName: !Sub "/aws/lambda/${App}", RetentionInDays: 7}
+
+  Address:
+    Type: AWS::Lambda::Url
+    Properties: {TargetFunctionArn: !Ref App, AuthType: NONE}
+
+  # Anyone may open the page. Live runs have limits of their own.
+  MayUseAddress:
+    Type: AWS::Lambda::Permission
+    Properties: {FunctionName: !Ref App, Principal: "*", Action: "lambda:InvokeFunctionUrl", FunctionUrlAuthType: NONE}
+  MayRunThroughAddress:
+    Type: AWS::Lambda::Permission
+    Properties: {FunctionName: !Ref App, Principal: "*", Action: "lambda:InvokeFunction", InvokedViaFunctionUrl: true}
+
+Outputs:
+  PublicLink: {Value: !GetAtt Address.FunctionUrl}
