@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Footnote, a research team of AI agents</title>
+<meta name="description" content="Demo: a lead agent and its team find companies, prove every fact with the exact sentence from the website, and wait for a person. All shops are invented.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1217'/%3E%3Cpath d='M9 25V8.500h11.500M9 16.800h8.500' fill='none' stroke='%23fff' stroke-width='3.400'/%3E%3Cpath d='M22.200 13.800 25 12v9' fill='none' stroke='%23ffe84a' stroke-width='2.600'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="./" aria-label="Footnote, start page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f1217"/><path d="M9 25V8.500h11.500M9 16.800h8.500" fill="none" stroke="#fff" stroke-width="3.400"/><path d="M22.200 13.800 25 12v9" fill="none" stroke="#ffe84a" stroke-width="2.600"/></svg>Footnote</a>
+  <p class="kind"><i></i><span>Recorded run</span></p>
+  <p class="demo">Demo with 14 invented shops, not the real internet</p>
+  <button id="history" type="button">Every step</button><button id="hold" type="button">Pause</button><button id="live" type="button">Run it live</button>
+</header>
+<p class="trouble" role="alert" hidden><span></span><button type="button">Try again</button></p>
+<main>
+<section class="lead" aria-label="Lead agent">
+  <h1></h1>
+  <div class="boss"><p class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4M12 12H5v4M12 12h7v4"/></svg>Lead agent</p><p class="says" aria-live="polite"></p></div>
+  <ul class="team" aria-label="The team"></ul><p class="foot"></p>
+</section>
+<section class="stage" aria-label="The team at work"><div class="room"></div></section>
+<section class="found" aria-label="Companies"><h2>Companies</h2><div class="lists"><ol class="firms"></ol><div class="outs" hidden><h3></h3><ul></ul></div></div><div class="end"><button id="yes" type="button" disabled>Approve</button><p></p></div></section>
+<svg class="links" aria-hidden="true"></svg>
+</main>
+<dialog id="proof" aria-label="The proof"><div class="site"></div><form method="dialog"><p></p><button>Close</button></form></dialog>
+<dialog id="steps" aria-labelledby="steps-title"><h2 id="steps-title">Every step</h2><ol></ol><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="start" aria-labelledby="start-title"><form>
+  <h2 id="start-title">Give the team a goal</h2>
+  <fieldset class="where"><legend>Where should they search?</legend>
+    <label><input type="radio" name="web" value="real"><span><b>The real internet</b><small>Real companies, for any goal</small></span></label>
+    <label><input type="radio" name="web" value="demo" checked><span><b>14 invented shops</b><small>Our small test world</small></span></label></fieldset>
+  <div class="world"><p>The team knows only these shops. A goal about anything else finds nothing.</p><ul></ul></div>
+  <label for="goal">What should they find?</label><textarea id="goal" autofocus rows="2" minlength="8" maxlength="160" required></textarea>
+  <div class="tries" role="group" aria-label="Goals that work here"></div>
+  <div class="sells"><label for="sells">What do you sell?</label><input id="sells" maxlength="120"></div>
+  <label for="want">How many companies?</label><select id="want"><option>1</option><option>2</option><option selected>3</option></select>
+  <p class="note"></p>
+  <p class="credit">Visitor countries: <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a></p>
+  <div><button type="submit">Start the team</button><button type="button" class="plain">Cancel</button></div>
+</form></dialog>
+<script src="shops.js"></script><script src="run.js"></script>
+</body></html>
