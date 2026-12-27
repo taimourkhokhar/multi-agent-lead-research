@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Studio</title><link rel="stylesheet" href="/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1440px;height:810px;overflow:hidden;background:#0d1019;color:#fff;font:500 20px "Schibsted Grotesk",sans-serif}
+.room,.card{position:absolute;inset:0;background:radial-gradient(1100px circle at 88% -8%,#2743ff,#2743ff00 68%),radial-gradient(900px circle at -6% 108%,#1b2f9e,#1b2f9e00 66%),#0d1019}
+.caption{position:absolute;left:112px;top:26px;height:68px;display:flex;align-items:center;font-weight:700;font-size:42px;letter-spacing:-.03em;white-space:nowrap}
+.tag{position:absolute;right:112px;top:44px;padding:7px 15px;border-radius:9px;background:#ffffff1f;box-shadow:inset 0 0 0 1px #ffffff45;font-size:18px;font-weight:600}
+.window{position:absolute;left:112px;top:112px;width:1216px;height:684px;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #ffffff40,0 40px 90px #000a}
+.camera{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0;transform:scale(.8445)}
+iframe{position:absolute;inset:0;width:1440px;height:810px;border:0;background:#e6e9f2}
+.sweep{position:absolute;inset:0;background:#2743ff;transform:translateX(-101%)}
+.pointer{position:absolute;left:0;top:0;width:40px;height:40px;filter:drop-shadow(0 4px 6px #0008)}.pointer svg{width:40px;height:40px}
+.press{position:absolute;left:-22px;top:-22px;width:56px;height:56px;border-radius:50%;border:4px solid #2743ff;opacity:0}
+.card{display:grid;grid-template-columns:1fr 480px;align-items:center;padding:0 90px 0 112px}
+.card h1{font-size:92px;line-height:1;letter-spacing:-.045em;font-weight:760;white-space:nowrap}.card h1 span{display:block}.card h1 em{font-style:normal;color:#ffe84a}.card p{margin-top:32px;font-size:27px;line-height:1.4;color:#cdd5ff}
+.note{position:relative;height:420px}.note .page{position:absolute;left:20px;top:26px;width:400px;height:360px;border-radius:18px;background:#fff;box-shadow:0 40px 80px #0009;padding:44px 40px;color:#171c27;transform:rotate(3deg)}
+.note i{display:block;height:15px;border-radius:8px;background:#e3e7f0;margin-bottom:19px}.note b{position:relative;display:inline;font:500 27px/1.5 Newsreader,serif;background:linear-gradient(#ffe84a,#ffe84a) no-repeat 0 0/0 100%}.note sup{position:absolute;left:-26px;top:120px;width:70px;height:70px;display:grid;place-items:center;border-radius:18px;background:#ffe84a;font-size:36px;font-weight:760;box-shadow:0 16px 30px #0006}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="room"></div><div class="caption"></div><div class="tag">Demo project</div>
+<div class="window"><div class="camera"><iframe id="app"></iframe><div class="pointer"><i class="press"></i><svg viewBox="0 0 24 24"><path d="M4 2.500 20 12.200l-7.200 1.500L9.300 20.500Z" fill="#fff" stroke="#0d1019" stroke-width="1.600" stroke-linejoin="round"/></svg></div></div><div class="sweep"></div></div>
+<div class="card" id="opening"><div><h1><span>A team of AI</span><span>agents that</span><span><em>proves every fact</em></span></h1><p>Demo project. The shops in this film are invented.</p></div><div class="note"><div class="page"><i style="width:70%"></i><i></i><b>We are looking for two people to answer customer emails.</b><i style="margin-top:24px"></i><i style="width:55%"></i></div><sup>1</sup></div></div>
+<div class="card" id="ending" hidden><div><h1><span>Agents search.</span><span>Code checks.</span><span><em>You decide.</em></span></h1><p>LangGraph, Python, FastAPI, Postgres, AWS<br>Try it live. The link is in this project.</p></div><div class="note"><div class="page"><i style="width:70%"></i><i></i><b>We are looking for two people to answer customer emails.</b><i style="margin-top:24px"></i><i style="width:55%"></i></div><sup>1</sup></div></div>
+<script type="module" src="studio.js"></script></body></html>
