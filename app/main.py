@@ -161,16 +161,29 @@ def create_app(database: str, has_ai: bool, check_address: bool = False, hubspot
         elif "approved" not in state.values:
             raise Refused(409, "The team is not ready yet.", "early")
         trouble = ""
-        for shop in state.values["approved"]:  # saving again changes nothing, so a second press is safe
-            email = state.values["emails"][shop]
-            content = {"name": names_in(state.values)[shop], "subject": email["subject"], "body": email["body"], "facts": email["facts"]}
-            if hubspot:
-                try:
-                    save_to_hubspot(shop, content, hubspot)
-                except Exception as error:  # the company stays approved, and a new press tries again
-                    trouble = f"HubSpot did not answer ({type(error).__name__}). Please press again."
+        for _ in range(100):  # one press at a time. The others wait for a moment
+            if store.take(run):
+                break
+            time.sleep(0.25)
+        else:
+            raise Refused(409, "This run is just working. One moment.", "busy")
+        try:
+            # HubSpot's own search knows a new company only after some seconds. So our list says what is already there
+            done = {company["shop"] for company in store.saved_companies(run)}
+            for shop in state.values["approved"]:
+                if shop in done:
                     continue
-            store.save_company(run, shop, content)
+                email = state.values["emails"][shop]
+                content = {"name": names_in(state.values)[shop], "subject": email["subject"], "body": email["body"], "facts": email["facts"]}
+                if hubspot:
+                    try:
+                        save_to_hubspot(shop, content, hubspot)
+                    except Exception as error:  # the company stays approved, and a new press tries again
+                        trouble = f"HubSpot did not answer ({type(error).__name__}). Please press again."
+                        continue
+                store.save_company(run, shop, content)
+        finally:
+            store.give_back(run, 0)
         return {"saved": store.saved_companies(run), "where": "HubSpot" if hubspot else "the demo list", "trouble": trouble}
 
     @app.middleware("http")

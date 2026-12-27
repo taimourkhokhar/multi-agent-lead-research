@@ -124,3 +124,24 @@ def test_the_real_internet_has_its_own_smaller_limit(place, pretend, monkeypatch
 def test_without_a_search_key_there_is_no_real_internet(web):
     assert web.get("/api/start").json()["has_search"] is False
     assert web.post("/api/runs", json={"goal": "Find 1 shoe shop.", "web": "real"}).status_code == 429
+
+
+def test_hubspot_gets_each_company_once_even_if_its_search_is_slow(place, pretend, monkeypatch):
+    sent, broken = [], ["tinleaf.example"]
+
+    def save(shop, content, token):
+        if shop in broken:
+            broken.remove(shop)
+            raise TimeoutError
+        sent.append(shop)
+    monkeypatch.setattr(main, "save_to_hubspot", save)
+    web = TestClient(create_app(place("h"), has_ai=True, hubspot="pretend"))
+    web.get("/api/start")
+    run = begin(web)
+    finish(web, run)
+    shops = {"shops": ["mugwort-clay.example", "tinleaf.example"], "emails": {}}
+    first = web.post(f"/api/runs/{run}/approve", json=shops).json()
+    assert "press again" in first["trouble"] and [c["shop"] for c in first["saved"]] == ["mugwort-clay.example"]
+    with ThreadPoolExecutor(8) as many:
+        answers = list(many.map(lambda _: web.post(f"/api/runs/{run}/approve", json=shops).status_code, range(8)))
+    assert set(answers) == {200} and sorted(sent) == ["mugwort-clay.example", "tinleaf.example"]

@@ -82,7 +82,7 @@ One run needs about 25 to 45 AI requests. The free plan of Gemini allows only a 
 - It can't see chat windows that a website loads later, so "already has an AI assistant" can be missed.
 - One run costs an estimated 5 to 20 of the 1,000 free Tavily credits a month. So the online demo allows 2 of these runs per visitor and 4 per day for everybody.
 
-**Tested with Postgres** on a laptop. **Not tested yet:** HubSpot with a real account.
+**Tested with real services:** AWS Lambda with Neon Postgres, and HubSpot with a service key. An approved company stands in HubSpot once, with its proof and the draft email, also after several presses. HubSpot is used only where `HUBSPOT_TOKEN` is set, so visitors of the online demo never write into a real CRM.
 
 ## Every fact has a proof
 
