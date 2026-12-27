@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+deploy/upload/
+
+# Made by scripts
+video/shots/
+
+# Only on my laptop: the plan, old drafts and sales material
+PLAN.md
+design/
+design-ideas/
+design-team/
+upwork/
